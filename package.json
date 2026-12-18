@@ -1,6 +1,7 @@
 {
   "name": "medimilstock-common",
   "private": true,
+  "license": "MIT",
   "description": "Rendering the MediMilStock presentations and videos (Playwright's Chromium)",
   "devDependencies": {
     "playwright": "1.66.0"

@@ -38,3 +38,7 @@ BASE=http://localhost:4010 USER_PASSWORD=… node presentations/partner/shots-v3
 BASE=http://localhost:4010 USER_PASSWORD=… OUT=/tmp/clips node video/warehouse-scenarios/record.js
 video/warehouse-scenarios/build.sh /tmp/clips video/warehouse-scenarios/MediStore-warehouse-scenarios-uk.mp4
 ```
+
+## License
+
+[MIT](LICENSE)
