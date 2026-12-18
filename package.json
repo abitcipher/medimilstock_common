@@ -1,0 +1,8 @@
+{
+  "name": "medimilstock-common",
+  "private": true,
+  "description": "Rendering the MediMilStock presentations and videos (Playwright's Chromium)",
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

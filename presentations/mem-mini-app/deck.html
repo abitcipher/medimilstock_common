@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>MediMilStock + MEM + міні-застосунок</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>@page { size: 1920px 1080px; margin: 0; }
+:root {
+  --mms: #FF7A1A; --mms2: #FFB547; --mem: #22E3C4; --mem2: #38BDF8; --app: #A855F7; --app2: #EC4899;
+  --pink: #F43F5E; --ink: #F1F5F9; --dim: #94A3B8; --bg: #060A18;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { font-family: Manrope, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; page-break-after: always;
+  background: radial-gradient(1200px 700px at 0% 0%, #1B1046 0%, transparent 60%),
+              radial-gradient(1100px 800px at 100% 100%, #062B35 0%, transparent 60%),
+              linear-gradient(160deg, #070B1C 0%, #0A0F24 55%, #060A18 100%);
+  padding: 64px 96px 0; display: flex; flex-direction: column; }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; pointer-events: none; }
+.g1 { width: 620px; height: 620px; left: -180px; top: -220px; background: radial-gradient(circle, #7C3AED, transparent 70%); }
+.g2 { width: 760px; height: 760px; right: -260px; bottom: -300px; background: radial-gradient(circle, #0EA5A4, transparent 70%); }
+.grid { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px);
+  background-size: 64px 64px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%); }
+header, .body, footer { position: relative; z-index: 1; }
+header { margin-bottom: 30px; }
+.chip { display: inline-block; font: 700 20px/1 Unbounded, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  padding: 12px 22px; border-radius: 999px; margin-bottom: 18px; color: #060A18; }
+.chip.mms { background: linear-gradient(90deg, var(--mms), var(--mms2)); box-shadow: 0 0 30px rgba(255,122,26,.45); }
+.chip.mem { background: linear-gradient(90deg, var(--mem), var(--mem2)); box-shadow: 0 0 30px rgba(34,227,196,.45); }
+.chip.app { background: linear-gradient(90deg, var(--app), var(--app2)); box-shadow: 0 0 30px rgba(168,85,247,.5); color: #fff; }
+h1 { font: 700 54px/1.12 Unbounded, sans-serif; letter-spacing: -.01em;
+  background: linear-gradient(90deg, #fff 0%, #E0E7FF 60%, #A5F3FC 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { font-size: 26px; color: #CBD5E1; margin-top: 12px; max-width: 1500px; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+footer { height: 64px; display: flex; align-items: center; justify-content: space-between; color: var(--dim); font-size: 18px;
+  border-top: 1px solid rgba(148,163,184,.15); margin-top: 10px; }
+footer .brand b { color: var(--mms); }
+footer .pg { font: 700 20px Unbounded, sans-serif; color: #E2E8F0; }
+
+/* devices */
+figure { margin: 0; }
+figcaption { font-size: 17px; color: #CBD5E1; margin-top: 12px; line-height: 1.35; text-align: center; }
+.phone .bezel { border-radius: 40px; padding: 12px; background: linear-gradient(145deg, #1E293B, #0B1020);
+  border: 2px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04) inset; }
+.phone.mem .bezel { box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(34,227,196,.28); }
+.phone.app .bezel { box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(168,85,247,.32); }
+.phone.mms .bezel { box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,122,26,.3); }
+.phone img { width: 100%; display: block; border-radius: 28px; }
+.browser { border-radius: 18px; overflow: hidden; background: #0F172A; border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 50px rgba(56,189,248,.12); }
+.browser .bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #111827; }
+.browser .bar i { width: 12px; height: 12px; border-radius: 50%; background: #F43F5E; }
+.browser .bar i:nth-child(2) { background: #F59E0B; } .browser .bar i:nth-child(3) { background: #22C55E; }
+.browser .bar span { margin-left: 14px; font: 14px "JetBrains Mono", monospace; color: #94A3B8; background: #0B1220; padding: 4px 14px; border-radius: 8px; }
+.browser img { width: 100%; display: block; }
+.browser figcaption { background: #0F172A; margin: 0; padding: 10px 14px; text-align: left; }
+
+/* layouts */
+.two { display: flex; gap: 56px; align-items: flex-start; min-height: 0; }
+.two.tight { gap: 40px; }
+.two > .browser { flex: none; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.col.wide { flex: 1.4; }
+.phones { display: flex; gap: 34px; flex: none; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.three-ph { display: flex; gap: 40px; align-items: flex-start; }
+.mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; justify-items: center; }
+.mosaic .browser img { height: 250px; object-fit: cover; object-position: top left; }
+
+/* steps */
+.steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.steps li { display: flex; gap: 18px; align-items: flex-start; font-size: 24px; line-height: 1.38; color: #E2E8F0; }
+.steps b { color: #fff; }
+.steps .n { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  font: 700 22px Unbounded, sans-serif; color: #060A18; margin-top: -4px; }
+.n.mms { background: linear-gradient(135deg, var(--mms), var(--mms2)); }
+.n.mem { background: linear-gradient(135deg, var(--mem), var(--mem2)); }
+.n.app { background: linear-gradient(135deg, var(--app), var(--app2)); color: #fff; }
+
+/* tech box */
+.tech { border-radius: 18px; padding: 18px 24px; background: rgba(15,23,42,.72); border: 1px solid rgba(56,189,248,.28);
+  border-left: 5px solid var(--mem); }
+.tech .th { font: 700 16px Unbounded, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mem); margin-bottom: 8px; }
+.tech ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.tech li { font-size: 18.5px; line-height: 1.42; color: #CBD5E1; padding-left: 20px; position: relative; }
+.tech li::before { content: "›"; position: absolute; left: 2px; color: var(--mem); font-weight: 800; }
+.tech b { color: #fff; }
+
+/* cards */
+.card { border-radius: 24px; padding: 26px 28px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+  border: 1px solid rgba(255,255,255,.12); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; }
+.card.mms::before { background: linear-gradient(90deg, var(--mms), var(--mms2)); }
+.card.mem::before { background: linear-gradient(90deg, var(--mem), var(--mem2)); }
+.card.app::before { background: linear-gradient(90deg, var(--app), var(--app2)); }
+.card.pink::before { background: linear-gradient(90deg, var(--pink), #FB923C); }
+.card .ic { font-size: 34px; margin-bottom: 8px; }
+.card.mms .ic { color: var(--mms); } .card.mem .ic { color: var(--mem); } .card.app .ic { color: #C084FC; } .card.pink .ic { color: #FB7185; }
+.card h3 { font: 700 26px/1.2 Unbounded, sans-serif; margin-bottom: 10px; }
+.card p { font-size: 21px; line-height: 1.45; color: #CBD5E1; }
+.three .card { padding: 36px 34px; } .three .card h3 { font-size: 34px; } .three .card p { font-size: 24px; }
+.three .card .ic { font-size: 56px; }
+
+/* title */
+.slide.title .body { flex-direction: row; align-items: center; justify-content: space-between; }
+.title-wrap { max-width: 1060px; display: flex; flex-direction: column; gap: 34px; }
+.title-wrap.end { max-width: 1700px; margin: 0 auto; text-align: center; align-items: center; }
+.kicker { font: 600 22px Unbounded, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--mem); }
+.big { font: 800 84px/1.08 Unbounded, sans-serif; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: baseline; }
+.end .big { justify-content: center; }
+.plus { color: #64748B; font-weight: 500; }
+.t-mms { background: linear-gradient(90deg, var(--mms), var(--mms2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.t-mem { background: linear-gradient(90deg, var(--mem), var(--mem2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.t-app { background: linear-gradient(90deg, #C084FC, var(--app2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 31px; line-height: 1.45; color: #CBD5E1; }
+.pills { display: flex; gap: 16px; flex-wrap: wrap; }
+.pill { font: 600 20px Manrope, sans-serif; padding: 12px 24px; border-radius: 999px; border: 2px solid; }
+.pill.mms { border-color: var(--mms); color: #FFD3B0; background: rgba(255,122,26,.1); }
+.pill.mem { border-color: var(--mem); color: #B5FFF1; background: rgba(34,227,196,.1); }
+.pill.app { border-color: var(--app); color: #E9D5FF; background: rgba(168,85,247,.12); }
+.title-phones { display: flex; gap: 30px; transform: rotate(-4deg); margin-right: 20px; }
+.title-phones .phone:nth-child(2) { margin-top: 90px; }
+
+/* road */
+.road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.rd { border-radius: 22px; padding: 22px 24px; min-height: 150px; display: flex; flex-direction: column; gap: 6px;
+  background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12); position: relative; }
+.rd .rn { font: 800 44px/1 Unbounded, sans-serif; }
+.rd b { font-size: 25px; line-height: 1.25; } .rd small { font-size: 19px; color: var(--dim); }
+.rd.mms .rn { color: var(--mms); } .rd.mem .rn { color: var(--mem); } .rd.app .rn { color: #C084FC; }
+.rd.mms { box-shadow: inset 0 -4px 0 var(--mms); } .rd.mem { box-shadow: inset 0 -4px 0 var(--mem); } .rd.app { box-shadow: inset 0 -4px 0 var(--app); }
+.note { font-size: 18px; color: #94A3B8; margin-top: 4px; }
+
+/* architecture */
+.arch { width: 100%; height: 600px; }
+.sv-h { font: 700 26px Unbounded, sans-serif; text-anchor: middle; }
+.sv-b { font: 700 28px Unbounded, sans-serif; text-anchor: middle; }
+.sv-b2 { font: 700 22px Manrope, sans-serif; text-anchor: middle; }
+.sv-s { font: 500 19px Manrope, sans-serif; text-anchor: middle; }
+.sv-xs { font: 500 16px "JetBrains Mono", monospace; text-anchor: middle; }
+
+/* sequence */
+.seq { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; }
+.sq { border-radius: 22px; padding: 22px 18px; min-height: 330px; position: relative;
+  background: linear-gradient(170deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12); }
+.sq .sn { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font: 800 26px Unbounded, sans-serif; color: #060A18; margin-bottom: 16px; }
+.sq.app .sn { background: linear-gradient(135deg, var(--app), var(--app2)); color: #fff; }
+.sq.mem .sn { background: linear-gradient(135deg, var(--mem), var(--mem2)); }
+.sq.mms .sn { background: linear-gradient(135deg, var(--mms), var(--mms2)); }
+.sq b { display: block; font: 700 23px Unbounded, sans-serif; margin-bottom: 10px; }
+.sq p { font-size: 20px; line-height: 1.42; color: #CBD5E1; }
+.sq:not(:last-child)::after { content: "→"; position: absolute; right: -16px; top: 30px; font-size: 26px; color: #64748B; }
+
+/* link flow */
+.flow { display: flex; align-items: center; gap: 14px; }
+.flow i { font-style: normal; font-size: 34px; color: #64748B; }
+.fl { flex: 1; border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; gap: 3px; border: 2px solid; background: rgba(255,255,255,.04); }
+.fl small { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); }
+.fl b { font: 700 22px Unbounded, sans-serif; } .fl span { font-size: 18px; color: #CBD5E1; }
+.fl.mms { border-color: var(--mms); } .fl.app { border-color: var(--app); } .fl.mem { border-color: var(--mem); }
+.fl.code { border-color: #FACC15; background: rgba(250,204,21,.08); } .fl.code b { letter-spacing: .15em; color: #FDE047; }
+
+/* gs1 */
+.gs1 { border-radius: 22px; padding: 22px 24px; background: rgba(2,6,23,.6); border: 1px solid rgba(255,255,255,.12); }
+.gs1 .code { font: 600 27px "JetBrains Mono", monospace; display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 16px; }
+.gs1 .ai { opacity: .75; }
+.a1 { color: #FB923C; } .a2 { color: #22E3C4; } .a3 { color: #C084FC; } .a4 { color: #38BDF8; } .a5 { color: #F87171; }
+.gs1 .keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.gs1 .k { border-radius: 14px; padding: 10px 12px; background: rgba(255,255,255,.04); border-top: 4px solid currentColor; }
+.gs1 .k b { display: block; font: 700 17px Unbounded, sans-serif; } .gs1 .k span { font-size: 16px; color: #CBD5E1; }
+
+/* new items flow */
+.nflow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.nf { border-radius: 20px; padding: 18px 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; gap: 6px; position: relative; }
+.nf span { font: 800 28px Unbounded, sans-serif; } .nf b { font-size: 22px; line-height: 1.25; } .nf small { font-size: 17px; color: #CBD5E1; }
+.nf.app span { color: #C084FC; } .nf.mem span { color: var(--mem); } .nf.mms span { color: var(--mms); }
+.nf:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 40%; color: #64748B; font-size: 24px; }
+.two.tight .card { padding: 18px 24px; } .two.tight .card h3 { font-size: 23px; } .two.tight .card p { font-size: 19px; }
+
+/* grades */
+.grades { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gr { display: flex; gap: 16px; align-items: flex-start; border-radius: 18px; padding: 16px 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+.gr > b { flex: none; width: 70px; height: 70px; border-radius: 18px; display: grid; place-items: center; font: 800 26px Unbounded, sans-serif; color: #060A18; }
+.gr h4 { font: 700 21px Unbounded, sans-serif; margin-bottom: 4px; } .gr p { font-size: 19px; color: #E2E8F0; } .gr small { font-size: 16.5px; color: var(--dim); }
+.gp0 > b { background: #22E3C4; } .gp1 > b { background: #4ADE80; } .gp2 > b { background: #38BDF8; }
+.gp3 > b { background: #A78BFA; } .gp4 > b { background: #FBBF24; } .gp5 > b { background: #F43F5E; color: #fff; }
+
+/* security, roles, faq */
+.sec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.sec .card { min-height: 290px; } .sec .card .ic { font-size: 44px; }
+.roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.role { border-radius: 24px; padding: 28px; background: linear-gradient(170deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12); min-height: 470px; }
+.role h3 { font: 700 28px Unbounded, sans-serif; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 3px solid; }
+.role.mem h3 { border-color: var(--mem); color: #A7F3E7; } .role.mms h3 { border-color: var(--mms); color: #FFD3B0; }
+.role.app h3 { border-color: var(--app); color: #E9D5FF; } .role.pink h3 { border-color: var(--pink); color: #FECDD3; }
+.role ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.role li { font-size: 23px; line-height: 1.35; padding-left: 30px; position: relative; color: #E2E8F0; }
+.role li::before { content: "◆"; position: absolute; left: 0; top: 2px; font-size: 16px; color: #64748B; }
+.role.mem li::before { color: var(--mem); } .role.mms li::before { color: var(--mms); } .role.app li::before { color: var(--app); } .role.pink li::before { color: var(--pink); }
+.faqs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.faq { border-radius: 22px; padding: 24px 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-left: 6px solid var(--mem); }
+.faq:nth-child(3n+2) { border-left-color: var(--mms); } .faq:nth-child(3n) { border-left-color: var(--app); }
+.faq h4 { font: 700 23px/1.3 Unbounded, sans-serif; margin-bottom: 10px; } .faq p { font-size: 21px; line-height: 1.45; color: #CBD5E1; }
+
+/* deploy stack */
+.stack { flex: none; width: 860px; display: flex; flex-direction: column; gap: 18px; }
+.layer { border-radius: 24px; padding: 22px 26px; border: 2px solid; display: flex; flex-direction: column; gap: 6px; }
+.layer > b { font: 700 25px Unbounded, sans-serif; } .layer > span { font-size: 20px; color: #CBD5E1; }
+.layer.mem { border-color: var(--app); background: rgba(168,85,247,.08); }
+.layer.hub { border-color: var(--mem2); background: rgba(56,189,248,.08); }
+.layer.srv { border-color: var(--mms); background: rgba(255,122,26,.07); }
+.boxes { display: flex; gap: 16px; margin-top: 12px; }
+.bx { flex: 1; border-radius: 16px; padding: 18px; text-align: center; font: 700 22px Unbounded, sans-serif; background: rgba(255,255,255,.05); border: 2px solid; }
+.bx small { font: 500 16px Manrope, sans-serif; color: #CBD5E1; }
+.bx.mms { border-color: var(--mms); } .bx.mem { border-color: var(--mem); } .bx.db { border-color: #A78BFA; }
+.vols { display: flex; gap: 12px; margin-top: 12px; }
+.vols span { font: 15px "JetBrains Mono", monospace; padding: 6px 12px; border-radius: 10px; background: rgba(2,6,23,.6); color: #CBD5E1; }
+
+/* cycle */
+.cycle { flex: none; width: 820px; height: 760px; position: relative; }
+.ring { position: absolute; left: 110px; top: 70px; width: 600px; height: 600px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--mms), var(--mms2), var(--mem), var(--mem2), var(--app), var(--app2), var(--mms));
+  -webkit-mask: radial-gradient(circle, transparent 268px, #000 270px, #000 286px, transparent 288px);
+  mask: radial-gradient(circle, transparent 268px, #000 270px, #000 286px, transparent 288px); opacity: .9; }
+.cn { position: absolute; width: 150px; margin: -48px 0 0 -75px; text-align: center; font: 700 18px Manrope, sans-serif;
+  padding: 10px 8px; border-radius: 16px; background: #0F172A; border: 1px solid rgba(255,255,255,.18); }
+.cn b { display: block; font: 800 24px Unbounded, sans-serif; color: var(--mem); }
+.center { position: absolute; left: 410px; top: 370px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font: 800 38px Unbounded, sans-serif; }
+.center .t-app { font-size: 30px; }
+.grades { align-content: start; }
+.three .card { min-height: 430px; }
+.sq { min-height: 400px; }
+.sec .card { min-height: 320px; }
+</style></head><body><section class="slide title"><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><div class="body">
+<div class="title-wrap">
+  <div class="kicker">Покроковий посібник · грудень 2026</div>
+  <div class="big"><span class="t-mms">MediMilStock</span><span class="plus">+</span><span class="t-mem">MEM</span><span class="plus">+</span><span class="t-app">міні-застосунок</span></div>
+  <p class="lead">Облік медичного майна від складу до машини екстреної допомоги —
+  телефоном, у полі, навіть без інтернету. Як це працює, як складові з’єднані між собою
+  і як пройти шлях від першого запуску до щоденної роботи.</p>
+  <div class="pills"><span class="pill mms">Склад і облік</span><span class="pill mem">Захищений зв’язок</span><span class="pill app">Екран у телефоні</span></div>
+</div>
+<div class="title-phones"><figure class="phone mms" style="width:330px"><div class="bezel"><img src="img/ph-m-home.jpg"></div></figure><figure class="phone mem" style="width:330px"><div class="bezel"><img src="img/ph-mem-netmap.jpg"></div></figure></div>
+</div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">01</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mms">Маршрут</div><h1>Від першого запуску до щоденної роботи</h1><p class="sub">Одинадцять зупинок. Кожна має назву й номер — їх видно на кожному слайді й у відео.</p></header><div class="body"><div class="road"><div class="rd mem"><span class="rn">0</span><b>Як усе пов’язано</b><small>огляд</small></div><div class="rd mms"><span class="rn">1</span><b>Увімкнути MEM на сервері</b><small>адміністратор</small></div><div class="rd mem"><span class="rn">2</span><b>Поставити MEM на телефон</b><small>кожен працівник</small></div><div class="rd app"><span class="rn">3</span><b>Встановити міні-застосунок</b><small>файл .memext</small></div><div class="rd app"><span class="rn">4</span><b>Прив’язати телефон</b><small>одноразовий код</small></div><div class="rd mms"><span class="rn">5</span><b>Обрати машину чи пункт</b><small>де працює телефон</small></div><div class="rd mem"><span class="rn">6</span><b>Сканувати й перевіряти укладку</b><small>камера телефона</small></div><div class="rd app"><span class="rn">7</span><b>Записати рух</b><small>використано · списано · переміщено</small></div><div class="rd mms"><span class="rn">8</span><b>Поповнення й заявки</b><small>з телефона на склад</small></div><div class="rd mem"><span class="rn">9</span><b>Погодження й сповіщення</b><small>рішення в кишені</small></div><div class="rd app"><span class="rn">10</span><b>Контроль на складі</b><small>автопарк · розбіжності · журнал</small></div></div><div class="note">Знімки — з тестового сервера з демонстраційними даними; в інтерфейсі поки що показано робочу назву «MediStore».</div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">02</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mem">Етап 0 · огляд</div><h1>Три складові — одна система</h1><p class="sub">Кожна робить свою справу; разом вони дають облік прямо в машині.</p></header><div class="body"><div class="three"><div class="card mms"><div class="ic">▣</div><h3>MediMilStock</h3><p>Веб-система обліку: склад, залишки, серії й терміни, укладки машин, заявки й погодження, звіти, журнал руху, який не можна переписати. Працює на сервері організації.</p></div><div class="card mem"><div class="ic">◎</div><h3>MEM</h3><p>Захищений месенджер. Доставляє повідомлення будь-яким доступним шляхом: Bluetooth, Wi-Fi, через інші телефони MEM або через хаб. Усе зашифровано від телефона до адресата.</p></div><div class="card app"><div class="ic">◆</div><h3>Міні-застосунок</h3><p>Маленька програма всередині MEM, підписана й видана MediMilStock. Показує кнопки й списки, які надсилає сервер; кожна кнопка — запит до MediMilStock від імені вашого облікового запису.</p></div></div><div class="tech"><div class="th">⚙ Технічно</div><ul><li>MediMilStock: Elixir · Phoenix LiveView · Ash · PostgreSQL 19 + PostGIS; фонові завдання — Oban</li><li>MEM: ядро на Rust, застосунок на Flutter (Android 7+), хаб на Elixir</li><li>Міні-застосунок: пакет .memext — екран у форматі Remote Flutter Widgets (ui.rfwtxt), JSON Schema кожної дії й відповіді, картка сервісу, підпис ключем розробника</li></ul></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">03</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mem">Етап 0 · огляд</div><h1>Як складові з’єднані</h1><p class="sub">Запит із телефона йде будь-яким доступним шляхом до вузла MEM сервісу, а звідти — до MediMilStock.</p></header><div class="body">
+<svg class="arch" viewBox="0 0 1760 620" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#22E3C4"/></linearGradient>
+  <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#22E3C4"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+ </defs>
+ <!-- phone -->
+ <rect x="20" y="70" width="330" height="480" rx="44" fill="#141A33" stroke="url(#gA)" stroke-width="4"/>
+ <text x="185" y="125" class="sv-h" fill="#E9D5FF">Телефон</text>
+ <rect x="55" y="155" width="260" height="150" rx="22" fill="#2A1950" stroke="#A855F7" stroke-width="2"/>
+ <text x="185" y="210" class="sv-b" fill="#F5F3FF">Міні-застосунок</text>
+ <text x="185" y="245" class="sv-s" fill="#C4B5FD">екран · кнопки · сканер</text>
+ <text x="185" y="275" class="sv-s" fill="#C4B5FD">перевіряє дані за схемою</text>
+ <rect x="55" y="330" width="260" height="180" rx="22" fill="#0E3A3A" stroke="#22E3C4" stroke-width="2"/>
+ <text x="185" y="385" class="sv-b" fill="#CCFBF1">MEM</text>
+ <text x="185" y="420" class="sv-s" fill="#99F6E4">шифрування від краю до краю</text>
+ <text x="185" y="450" class="sv-s" fill="#99F6E4">персона для сервісу</text>
+ <text x="185" y="480" class="sv-s" fill="#99F6E4">черга, повтори, канали</text>
+ <!-- channels -->
+ <g class="ch">
+  <rect x="470" y="40" width="380" height="96" rx="20" fill="#10233F" stroke="#3B82F6"/>
+  <text x="660" y="82" class="sv-b2" fill="#BFDBFE">Bluetooth · Wi-Fi Direct · QR</text><text x="660" y="114" class="sv-s" fill="#93C5FD">P0 — напряму, поруч</text>
+  <rect x="470" y="160" width="380" height="96" rx="20" fill="#10233F" stroke="#3B82F6"/>
+  <text x="660" y="202" class="sv-b2" fill="#BFDBFE">Локальна мережа Wi-Fi</text><text x="660" y="234" class="sv-s" fill="#93C5FD">P1 — без інтернету</text>
+  <rect x="470" y="280" width="380" height="96" rx="20" fill="#10233F" stroke="#3B82F6"/>
+  <text x="660" y="322" class="sv-b2" fill="#BFDBFE">Інші телефони MEM</text><text x="660" y="354" class="sv-s" fill="#93C5FD">P3 — «кур’єри» несуть далі</text>
+  <rect x="470" y="400" width="380" height="96" rx="20" fill="#10233F" stroke="#60A5FA" stroke-width="3"/>
+  <text x="660" y="442" class="sv-b2" fill="#DBEAFE">Хаб MEM</text><text x="660" y="474" class="sv-s" fill="#93C5FD">P2 — зберігає й передає</text>
+ </g>
+ <path d="M350 300 C 410 300, 410 88, 470 88" stroke="url(#gA)" stroke-width="3" fill="none"/>
+ <path d="M350 300 C 410 300, 410 208, 470 208" stroke="url(#gA)" stroke-width="3" fill="none"/>
+ <path d="M350 300 C 410 300, 410 328, 470 328" stroke="url(#gA)" stroke-width="3" fill="none"/>
+ <path d="M350 300 C 410 300, 410 448, 470 448" stroke="url(#gA)" stroke-width="5" fill="none"/>
+ <path d="M850 88 C 930 88, 930 300, 990 300" stroke="url(#gB)" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+ <path d="M850 208 C 930 208, 930 300, 990 300" stroke="url(#gB)" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+ <path d="M850 328 C 930 328, 930 300, 990 300" stroke="url(#gB)" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+ <path d="M850 448 C 930 448, 930 300, 990 300" stroke="url(#gB)" stroke-width="5" fill="none"/>
+ <!-- server -->
+ <rect x="990" y="40" width="750" height="540" rx="36" fill="#1C1410" stroke="#FF7A1A" stroke-width="3" stroke-dasharray="2 0"/>
+ <text x="1365" y="88" class="sv-h" fill="#FED7AA">Сервер організації</text>
+ <rect x="1020" y="120" width="300" height="190" rx="22" fill="#0E3A3A" stroke="#22E3C4" stroke-width="2"/>
+ <text x="1170" y="175" class="sv-b" fill="#CCFBF1">mem-botd</text>
+ <text x="1170" y="210" class="sv-s" fill="#99F6E4">вузол MEM сервісу</text>
+ <text x="1170" y="240" class="sv-s" fill="#99F6E4">ключі, канали, хаб</text>
+ <text x="1170" y="270" class="sv-s" fill="#99F6E4">профіль = особа сервісу</text>
+ <path d="M1320 215 L 1400 215" stroke="#E2E8F0" stroke-width="3" marker-end="url(#ar)"/>
+ <path d="M1400 245 L 1320 245" stroke="#E2E8F0" stroke-width="3" marker-end="url(#ar)"/>
+ <text x="1362" y="190" class="sv-xs" fill="#CBD5E1">WS</text>
+ 
+ <rect x="1405" y="120" width="310" height="300" rx="22" fill="#3A1A06" stroke="#FF7A1A" stroke-width="2"/>
+ <text x="1560" y="170" class="sv-b" fill="#FFEDD5">MediMilStock</text>
+ <text x="1560" y="210" class="sv-s" fill="#FDBA74">хто питає → обліковий запис</text>
+ <text x="1560" y="242" class="sv-s" fill="#FDBA74">що дозволено ролі</text>
+ <text x="1560" y="274" class="sv-s" fill="#FDBA74">запис у журнал руху</text>
+ <text x="1560" y="306" class="sv-s" fill="#FDBA74">заявки й погодження</text>
+ <text x="1560" y="338" class="sv-s" fill="#FDBA74">відповідь мовою людини</text>
+ <text x="1560" y="380" class="sv-xs" fill="#FDBA74">MemBot · MemHandler</text>
+ <rect x="1405" y="450" width="310" height="100" rx="22" fill="#221A3A" stroke="#A78BFA" stroke-width="2"/>
+ <text x="1560" y="494" class="sv-b2" fill="#EDE9FE">PostgreSQL 19</text>
+ <text x="1560" y="526" class="sv-s" fill="#C4B5FD">журнал лише дописується</text>
+ <path d="M1560 420 L 1560 448" stroke="#E2E8F0" stroke-width="3" marker-end="url(#ar)"/>
+ <rect x="1020" y="350" width="300" height="200" rx="22" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+ <text x="1170" y="400" class="sv-b2" fill="#E2E8F0">Веб-сторінки</text>
+ <text x="1170" y="435" class="sv-s" fill="#CBD5E1">склад, автопарк,</text>
+ <text x="1170" y="465" class="sv-s" fill="#CBD5E1">заявки, звіти —</text>
+ <text x="1170" y="495" class="sv-s" fill="#CBD5E1">у будь-якому браузері</text>
+ <path d="M1320 450 L 1403 360" stroke="#E2E8F0" stroke-width="3" marker-end="url(#ar)"/>
+</svg><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Сервіс не працює з ключами й каналами: усе робить mem-botd, що стоїть поруч і говорить JSON через локальний WebSocket (лише 127.0.0.1, з токеном). У Docker він ділить мережу з застосунком.</li><li>Телефон бачить сервіс за його карткою (memcard0:…), сервіс бачить телефон як «персону» — 64 шістнадцяткові знаки, окремі для кожного сервісу. Номер телефону й контакти сервіс не бачить.</li></ul></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">04</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Етап 0 · огляд</div><h1>Шлях одного дотику</h1><p class="sub">Сім кроків від кнопки на телефоні до запису в обліку — і назад.</p></header><div class="body"><div class="seq"><div class="sq app"><span class="sn">1</span><b>Дотик</b><p>Людина натискає кнопку на екрані міні-застосунку, наприклад «Перевірити укладку».</p></div><div class="sq app"><span class="sn">2</span><b>Перевірка</b><p>Телефон звіряє дані з JSON Schema цієї дії. Неправильне нікуди не йде.</p></div><div class="sq mem"><span class="sn">3</span><b>Шифрування</b><p>MEM шифрує запит для вузла сервісу; відкрити його може лише адресат.</p></div><div class="sq mem"><span class="sn">4</span><b>Доставка</b><p>Будь-яким шляхом: поруч, Wi-Fi, іншими телефонами, хабом. Немає зв’язку — чекає в черзі.</p></div><div class="sq mem"><span class="sn">5</span><b>Вузол</b><p>mem-botd розшифровує й передає MediMilStock персону й дані.</p></div><div class="sq mms"><span class="sn">6</span><b>Облік</b><p>MediMilStock знаходить обліковий запис, перевіряє роль, записує все однією транзакцією.</p></div><div class="sq mms"><span class="sn">7</span><b>Відповідь</b><p>Повертає новий стан екрана мовою людини; телефон перевіряє його схемою й показує.</p></div></div><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Кожен запит зберігається разом із відповіддю (mem_inbox, 31 день): доставлений двічі — виконується один раз і отримує ту саму відповідь. Записи мають ключ mem:&lt;id запиту&gt;.</li><li>Межі MEM: дані запиту ≤ 16 КіБ, відповідь ≤ 30 КіБ, без дробових чисел, ≤ 8 рівнів вкладеності, ≤ 1024 елементи. Термін життя запиту — від 1 години до 30 днів.</li><li>Час руху — коли MediMilStock отримав запит (якщо телефон був поза зв’язком, запит міг чекати на хабі).</li></ul></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">05</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mms">Етап 1</div><h1>Увімкнути MEM на сервері</h1><p class="sub">Один раз для всієї організації. Робить адміністратор.</p></header><div class="body"><div class="two"><figure class="browser" style="width:1040px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-settings-mem.jpg"><figcaption>Системні налаштування: модулі «Месенджер MEM» і «Сповіщення MEM», нижче — стан вузла MEM.</figcaption></figure><div class="col"><ol class="steps"><li><span class="n mms">1</span><div>Адміністратор відкриває <b>Системні налаштування</b>.</div></li><li><span class="n mms">2</span><div>Вмикає модуль <b>«Месенджер MEM: польовий міні-застосунок і повідомлення»</b>.</div></li><li><span class="n mms">3</span><div>За потреби — <b>«Сповіщення MEM»</b>: погодження й рішення на прив’язані телефони.</div></li><li><span class="n mms">4</span><div>Перевіряє блок <b>«Вузол MEM»</b>: «Удано» означає, що сервер на зв’язку.</div></li><li><span class="n mms">5</span><div>Кожна людина може вимкнути MEM для себе в <b>Моїх налаштуваннях</b>.</div></li></ol><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Docker Compose: профіль mem запускає mem-botd поруч із застосунком (network_mode: service:app).</li><li>Профіль вузла (том mem_profile) — це особа сервісу: <b>резервна копія обов’язкова</b>. Новий профіль = новий пакет і перевстановлення в усіх.</li><li>Вимкнено MEM — кожен запит одразу отримує відповідь mem_off.</li></ul></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">06</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mem">Етап 2</div><h1>Поставити MEM на телефон</h1><p class="sub">Месенджер — це «дорога». Без нього міні-застосунку нікуди надсилати запити.</p></header><div class="body"><div class="two rev"><div class="col"><ol class="steps"><li><span class="n mem">1</span><div>Встановіть MEM на телефон з Android 7 або новішим (APK від організації).</div></li><li><span class="n mem">2</span><div>Створіть профіль: MEM видає вам ключ — ніякого номера телефону чи пошти.</div></li><li><span class="n mem">3</span><div><b>Налаштування → Експериментальне → Міні-застосунки</b>: увімкніть.</div></li><li><span class="n mem">4</span><div>За бажання: <b>Налаштування → Вигляд → Мова → Українська</b>.</div></li><li><span class="n mem">5</span><div>Подивіться <b>Карту мережі</b>: які шляхи доставки зараз доступні.</div></li></ol><div class="tech"><div class="th">⚙ Технічно</div><ul><li>MEM надсилає найприватнішим доступним каналом. Якщо лишається лише менш приватний, він показує, що саме стане відомо, і питає згоди.</li><li>Перевірено на Samsung J5 (Android 9) і S6 (Android 7).</li></ul></div></div><div class="phones"><figure class="phone mem" style="width:380px"><div class="bezel"><img src="img/ph-mem-netmap.jpg"></div><figcaption>Карта мережі: Bluetooth, Wi-Fi, хаб, MEM поруч</figcaption></figure><figure class="phone mem" style="width:380px"><div class="bezel"><img src="img/ph-mem-channels.jpg"></div><figcaption>Канали: хто що може дізнатися</figcaption></figure></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">07</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Етап 3</div><h1>Встановити міні-застосунок</h1><p class="sub">Один підписаний файл — і в MEM з’являється «MediMilStock».</p></header><div class="body"><div class="two"><div class="phones"><figure class="phone app" style="width:380px"><div class="bezel"><img src="img/ph-mem-install.jpg"></div><figcaption>Екран встановлення: ключ розробника, сервіс, дії</figcaption></figure><figure class="phone app" style="width:380px"><div class="bezel"><img src="img/ph-mem-miniapps.jpg"></div><figcaption>Список міні-застосунків: «Під’єднано до сервісу»</figcaption></figure></div><div class="col"><ol class="steps"><li><span class="n app">1</span><div>Отримайте файл <b>medimilstock-field.memext</b> від адміністратора: месенджером, з пошти чи на флешці.</div></li><li><span class="n app">2</span><div>Торкніться файлу в менеджері файлів або завантаженнях — відкриється MEM.</div></li><li><span class="n app">3</span><div>Або: <b>Меню → Міні-застосунки → Установити з файлу</b>. На Android 7 у виборі файлів утримуйте файл, потім «Відкрити».</div></li><li><span class="n app">4</span><div>Перевірте <b>ключ розробника</b> й <b>сервіс</b> і натисніть «Установити».</div></li><li><span class="n app">5</span><div>За мить з’явиться «Під’єднано до сервісу».</div></li></ol><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Пакет підписаний ключем розробника MediMilStock; оновлення приймається лише з тим самим ключем.</li><li>MEM показує всі дії пакета й термін життя їхніх запитів ще до встановлення.</li><li>Межі: екран ≤ 64 КіБ, ≤ 32 дії, схема ≤ 16 КіБ; на телефоні — до 64 міні-застосунків.</li></ul></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">08</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Етап 4</div><h1>Прив’язати телефон до свого облікового запису</h1></header><div class="body"><div class="flow"><div class="fl mms"><small>Веб</small><b>Мої налаштування</b><span>Месенджер MEM</span></div><i>→</i><div class="fl mms"><small>Веб</small><b>Прив’язати телефон</b><span>видає код</span></div><i>→</i><div class="fl code"><small>одноразовий</small><b>••••-••••</b><span>діє 10 хвилин</span></div><i>→</i><div class="fl app"><small>Телефон</small><b>Ввести код</b><span>у міні-застосунку</span></div><i>→</i><div class="fl mem"><small>Готово</small><b>Ваше ім’я</b><span>на головному екрані</span></div></div><div class="two tight"><figure class="browser" style="width:1040px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-me-mem.jpg" style="height:500px;object-fit:cover;object-position:top left"><figcaption>Мої налаштування → Месенджер MEM: увімкнення, сповіщення, «Прив’язати телефон».</figcaption></figure><div class="col"><figure class="phone app" style="width:250px"><div class="bezel"><img src="img/ph-m-home3.jpg"></div><figcaption>Прив’язано: ім’я, мова, «Відв’язати цей телефон»</figcaption></figure><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Неприв’язаний телефон може лише about, home і link; далі кожен запит — з правами людини.</li></ul></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">09</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mms">Етап 5</div><h1>Обрати машину або пункт</h1><p class="sub">Телефон працює «від імені» конкретної машини — облік завжди знає, де що лежить.</p></header><div class="body"><div class="two"><div class="phones"><figure class="phone mms" style="width:380px"><div class="bezel"><img src="img/ph-m-vehicles.jpg"></div><figcaption>«Де працює цей телефон?» — машини зі станом</figcaption></figure><figure class="phone mms" style="width:380px"><div class="bezel"><img src="img/ph-m-home.jpg"></div><figcaption>Головний екран: LV-01, «Потребує уваги · 3 рядки нижче норми»</figcaption></figure></div><div class="col"><ol class="steps"><li><span class="n mms">1</span><div>На головному екрані натисніть <b>«Змінити»</b> біля назви машини.</div></li><li><span class="n mms">2</span><div>Оберіть машину (бригаду) або польовий пункт. Видно стан: вільний, на виклику, поза строєм.</div></li><li><span class="n mms">3</span><div>Головний екран одразу каже, чи готова машина: <b>«Потребує уваги · 3 рядки нижче норми»</b>.</div></li><li><span class="n mms">4</span><div>Кнопки згруповано: <b>Перевірити</b>, <b>Записати</b>, <b>Нові товари</b>.</div></li></ol><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Використання й приймання — на машині або польовому пункті; перевірка укладки й поповнення — лише для машини.</li><li>Кнопки, яких ваша роль не дозволяє (наприклад, «Прийняти товар» для медика), просто не показуються (пакет 14).</li></ul></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">10</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mem">Етап 6</div><h1>Сканувати й перевіряти укладку</h1></header><div class="body"><div class="two"><div class="col wide"><div class="gs1">
+ <div class="code"><span class="ai a1">(01)</span><span class="v a1">09506000134352</span><span class="ai a2">(17)</span><span class="v a2">271231</span><span class="ai a3">(10)</span><span class="v a3">LOT-2611</span><span class="ai a4">(21)</span><span class="v a4">HT1-55012</span></div>
+ <div class="keys">
+  <div class="k a1"><b>01 · GTIN</b><span>який це товар</span></div>
+  <div class="k a2"><b>17 · термін</b><span>придатний до 31.12.2027</span></div>
+  <div class="k a3"><b>10 · серія</b><span>партія виробника</span></div>
+  <div class="k a4"><b>21 · серійний №</b><span>для апаратів</span></div>
+  <div class="k a5"><b>00 · SSCC</b><span>палета чи відправлення: «скануйте упаковку»</span></div>
+ </div></div><ol class="steps"><li><span class="n mem">1</span><div><b>Сканувати упаковку</b> — дізнатися, що це, де ще є і скільки.</div></li><li><span class="n mem">2</span><div><b>Перевірити укладку</b> — пройтися камерою по машині: кожен код у кадрі обведено, торкайтеся кожної одиниці, внизу — лічильник «Готово (N)».</div></li><li><span class="n mem">3</span><div>Кілька однакових кодів зливаються в один рядок із кількістю.</div></li><li><span class="n mem">4</span><div>Результат: що в нормі, чого бракує, що прострочується.</div></li></ol></div><figure class="phone mem" style="width:360px"><div class="bezel"><img src="img/ph-m-kitscan.jpg"></div><figcaption>Сканер: нічого не передається, доки не натиснете «Готово»</figcaption></figure></div><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Розпізнає GS1 DataMatrix і лінійні коди; контрольні цифри й дати перевіряє сервер — код можна підробити.</li><li>Перевірка укладки — це «що пораховано», а не рух у журналі: сторінка машини показує її поруч із тим, що записано в обліку.</li></ul></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">11</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Етап 7</div><h1>Записати: використано, списано, переміщено</h1></header><div class="body"><div class="three-ph"><figure class="phone app" style="width:330px"><div class="bezel"><img src="img/ph-m-use.jpg"></div><figcaption>Використано на виклик: номер виклику, потім скан</figcaption></figure><figure class="phone app" style="width:330px"><div class="bezel"><img src="img/ph-m-writeoff.jpg"></div><figcaption>Списано: зламано, втрачено, прострочено</figcaption></figure><div class="col"><div class="card app"><div class="ic">✚</div><h3>Використано на виклик</h3><p>Списує з машини те, що використали: за відсканованою серією, інакше — спершу те, що раніше спливає (FEFO).</p></div><div class="card pink"><div class="ic">✕</div><h3>Списано</h3><p>Зламане, втрачене, прострочене — з причиною. Медик створює заявку, яка чекає погодження; комірник списує одразу.</p></div><div class="card mem"><div class="ic">⇄</div><h3>Переміщено до моєї машини</h3><p>Взято з машини іншого екіпажу — облік бачить, звідки й куди.</p></div><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Записи йдуть через власні дії журналу від імені прив’язаної людини — під тими самими правилами, що й веб.</li><li>Усе одного запиту — однією транзакцією. Відмовлено політикою — нічого не записано.</li><li>Контрольовані речовини з телефона не списуються: для них — процедура аптеки.</li></ul></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">12</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Етап 7 · продовження</div><h1>Нове в полі — без паперу</h1><p class="sub">Купили лампу H7 у дорозі? Опишіть її на телефоні — склад перевірить пізніше.</p></header><div class="body"><div class="nflow"><div class="nf app"><span>1</span><b>Скан невідомого коду</b><small>або «Новий товар без коду»</small></div><div class="nf app"><span>2</span><b>Опис на телефоні</b><small>назва, кількість, ціна; як ужито</small></div><div class="nf mem"><span>3</span><b>Тимчасова позиція</b><small>+ місцевий код + записи в журнал</small></div><div class="nf mms"><span>4</span><b>Заявка «Новий товар із поля»</b><small>склад перевіряє; > 500 грн — ще й бухгалтер</small></div><div class="nf mms"><span>5</span><b>Злиття дублів</b><small>склад зводить у наявну позицію</small></div></div><div class="two tight"><div class="col"><div class="card mms"><div class="ic">⚙</div><h3>Встановлено в машину</h3><p>Деталь машини: лишається там, згодом її можна лише списати. Можна вказати, яку стару деталь вона замінила — та списується разом.</p></div><div class="card mem"><div class="ic">▤</div><h3>Зберігається на борту</h3><p>Запаси: у карантині, доки склад не перевірить.</p></div><div class="card app"><div class="ic">✓</div><h3>Використано одразу</h3><p>Записано як отримане й використане — нічого не лишається.</p></div></div><figure class="phone app" style="width:280px"><div class="bezel"><img src="img/ph-m-home2.jpg"></div><figcaption>Розділ «Нові товари»</figcaption></figure></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">13</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mms">Етап 8</div><h1>Поповнення й заявки</h1><p class="sub">Із машини — запит, на складі — готова заявка. Ніхто нічого не переписує вручну.</p></header><div class="body"><div class="two"><div class="phones"><figure class="phone mms" style="width:340px"><div class="bezel"><img src="img/ph-m-replenish.jpg"></div><figcaption>Поповнення LV-01: уже запитано, заявки відкриті</figcaption></figure></div><div class="col"><figure class="browser" style="width:1080px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-request.jpg" style="height:360px;object-fit:cover;object-position:top left"><figcaption>Та сама заявка у веб: «Restock of LV-01 to par (asked from MEM)» — склад виконує рух.</figcaption></figure><ol class="steps"><li><span class="n mms">1</span><div><b>Запросити поповнення</b>: MediMilStock рахує, чого бракує до норми укладки.</div></li><li><span class="n mms">2</span><div>Створює заявки на переміщення з бази — по одній на місце зберігання.</div></li><li><span class="n mms">3</span><div>Склад бачить їх у <b>Заявках</b> і натискає «Виконати: записати рух».</div></li><li><span class="n mms">4</span><div>Телефон показує, що вже запитано й у якому стані.</div></li></ol></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">14</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mem">Етап 9</div><h1>Погодження й сповіщення</h1></header><div class="body"><div class="two"><div class="col"><figure class="browser" style="width:900px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-requests.jpg" style="height:250px;object-fit:cover;object-position:top left"><figcaption>Заявки → «Чекають на мене»: те, що чекає вашого рішення.</figcaption></figure><figure class="browser" style="width:900px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-inbox.jpg" style="height:220px;object-fit:cover;object-position:top left"><figcaption>Сповіщення: дзвіночок у вебі.</figcaption></figure></div><div class="col"><ol class="steps"><li><span class="n mem">1</span><div>Хтось подав заявку — MediMilStock пише сповіщення тим, хто має вирішити.</div></li><li><span class="n mem">2</span><div>На прив’язаний телефон приходить коротке речення й кількість того, що чекає.</div></li><li><span class="n mem">3</span><div>На головному екрані з’являється <b>«Вирішити щодо заявок»</b> — до 20 заявок.</div></li><li><span class="n mem">4</span><div><b>Погодити</b> або <b>Відмовити</b> (з причиною) — під тими самими правилами, що й у вебі.</div></li><li><span class="n mem">5</span><div>Автор отримує відповідь: погоджено, відмовлено, виконано.</div></li></ol><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Завдання MemDelivery (черга mem): до 32 сповіщень на людину за 24 год (межа MEM), решта — у вебі. Не дійшло до вузла — 5 повторів.</li><li>Хтось інший уже вирішив — телефон отримає already_decided. Рішення живе на хабі добу.</li><li>Вимикачі: «Сповіщення MEM» у системі й «Сповіщення на мої телефони» в особистих.</li></ul></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">15</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Етап 10</div><h1>Контроль на складі</h1><p class="sub">Усе, що зроблено телефоном, одразу видно у вебі: автопарк, машина, заявки, залишки, журнал.</p></header><div class="body"><div class="mosaic"><figure class="browser" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-fleet.jpg"><figcaption>Автопарк: мапа, готовність кожної машини.</figcaption></figure><figure class="browser" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-vehicle.jpg"><figcaption>Машина LV-01: укладка, норма, на борту, пораховано, найближчий термін.</figcaption></figure><figure class="browser" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-requests-all.jpg"><figcaption>Усі заявки, зокрема з MEM.</figcaption></figure><figure class="browser" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-stock.jpg"><figcaption>Залишки: місця, серії, терміни, стани.</figcaption></figure></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">16</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Етап 10 · продовження</div><h1>Журнал і розбіжності</h1></header><div class="body"><div class="two"><figure class="browser" style="width:1060px"><div class="bar"><i></i><i></i><i></i><span>medimilstock · веб</span></div><img src="img/web-journal.jpg"><figcaption>Рух: кожна подія — хто, що, звідки, куди, коли.</figcaption></figure><div class="col"><div class="card mms"><div class="ic">⛓</div><h3>Журнал лише дописується</h3><p>Подію не можна змінити чи видалити: помилку виправляють новою подією-виправленням. Так історія завжди чесна.</p></div><div class="card pink"><div class="ic">⚠</div><h3>Розбіжності</h3><p>Те, що облік не зміг прийняти так, як сказано: використали більше, ніж записано; невідомий код; рух відхилено. Нічого не губиться — чекає на тих, хто коригує.</p></div><div class="card mem"><div class="ic">⌖</div><h3>Хто, звідки, коли</h3><p>Кожен запис із телефона має автора (прив’язаний обліковий запис) і ключ mem:&lt;id&gt; — повтор не створить дубль.</p></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">17</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mem">Зв’язок</div><h1>Без інтернету — теж працює</h1><p class="sub">MEM обирає найприватніший шлях, який зараз є. Вміст завжди зашифрований (крім P5).</p></header><div class="body"><div class="two"><div class="col wide"><div class="grades"><div class="gr gp0"><b>P0</b><div><h4>Напряму, поруч</h4><p>QR на екрані, Bluetooth, Wi-Fi Direct</p><small>бачить: лише люди поруч</small></div></div><div class="gr gp1"><b>P1</b><div><h4>Локальна мережа</h4><p>Wi-Fi в базі чи машині</p><small>бачить: мережа: адреси, час, розмір</small></div></div><div class="gr gp2"><b>P2</b><div><h4>Свій хаб</h4><p>сервер MEM організації</p><small>бачить: хаб: що є повідомлення, коли</small></div></div><div class="gr gp3"><b>P3</b><div><h4>Кур’єри MEM</h4><p>інші телефони несуть далі</p><small>бачить: кур’єр: розмір, час; вміст — ні</small></div></div><div class="gr gp4"><b>P4</b><div><h4>Чужа платформа</h4><p>інший месенджер несе шифр</p><small>бачить: платформа: хто кому</small></div></div><div class="gr gp5"><b>P5</b><div><h4>Відкритий текст</h4><p>крайній випадок</p><small>бачить: вміст — щоразу питає згоди</small></div></div></div><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Типова межа приватності для нового контакту — P3: P4 і P5 завжди питають.</li><li>Без зв’язку запит чекає в черзі телефона; «кур’єр» може донести його до бази. Внизу екрана видно, яким шляхом прийшла остання відповідь: «Хаб · P2».</li></ul></div></div><figure class="phone mem" style="width:340px"><div class="bezel"><img src="img/ph-mem-channels.jpg"></div><figcaption>Канали: що кожен відкриває</figcaption></figure></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">18</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mms">Безпека</div><h1>Захищено на кожному кроці</h1></header><div class="body"><div class="sec"><div class="card mem"><div class="ic">🔐</div><h3>Шифрування від краю до краю</h3><p>Відкрити запит може лише вузол сервісу. Ed25519 — підписи, X25519 + HPKE — узгодження ключів, ChaCha20-Poly1305 — шифр, BLAKE3 — хеші, Argon2 — паролі копій.</p></div><div class="card app"><div class="ic">👤</div><h3>Персона замість особи</h3><p>Кожен сервіс бачить окремий ідентифікатор. Два сервіси не можуть зв’язати одну людину; телефон і контакти не передаються.</p></div><div class="card app"><div class="ic">✍</div><h3>Підписаний пакет</h3><p>Міні-застосунок підписаний ключем розробника; екран не може нічого завантажити з мережі — ні трекерів, ні сторонніх адрес.</p></div><div class="card mms"><div class="ic">🛡</div><h3>Права ролі</h3><p>Кожен запит виконується з правами прив’язаної людини: ті самі політики, що й у вебі. Зайве не показується й не виконується.</p></div><div class="card mms"><div class="ic">✔</div><h3>Перевірка всього</h3><p>Схеми на телефоні, схеми й контрольні цифри GS1 на сервері: кожен запит — недовірений, поки не перевірено.</p></div><div class="card pink"><div class="ic">⏏</div><h3>Відв’язати будь-коли</h3><p>Телефон загубився? Відв’яжіть його в Моїх налаштуваннях або на самому телефоні — його запити більше не приймаються.</p></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">19</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip app">Хто що робить</div><h1>Ролі: кожному — своє</h1></header><div class="body"><div class="roles"><div class="role mem"><h3>Медик / екіпаж</h3><ul><li>перевірка укладки</li><li>використано на виклик</li><li>списання → заявка</li><li>поповнення</li><li>нові товари</li></ul></div><div class="role mms"><h3>Комірник</h3><ul><li>прийняти товар (у карантин)</li><li>списати одразу</li><li>виконати заявки</li><li>звести дублі</li></ul></div><div class="role app"><h3>Погоджувач</h3><ul><li>«Вирішити щодо заявок»</li><li>погодити / відмовити</li><li>сповіщення на телефон</li></ul></div><div class="role pink"><h3>Адміністратор</h3><ul><li>увімкнути MEM</li><li>видати пакет .memext</li><li>ролі й облікові записи</li><li>резервні копії вузла</li></ul></div></div><div class="tech"><div class="th">⚙ Технічно</div><ul><li>Ролі задаються у вебі (Облікові записи → ролі). Міні-застосунок отримує прапорці can_use / can_receive і просто не показує недоступне; сервер однаково перевіряє кожен запит.</li></ul></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">20</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mms">Технічно</div><h1>Як це розгорнуто</h1></header><div class="body"><div class="two"><div class="stack">
+ <div class="layer mem"><b>Телефони</b><span>MEM + міні-застосунок · Android 7+</span></div>
+ <div class="layer hub"><b>Хаб MEM</b><span>wss://…/v1 · зберігає й передає зашифроване</span></div>
+ <div class="layer srv"><b>Сервер організації · Docker Compose</b>
+  <div class="boxes"><div class="bx mms">app<br><small>MediMilStock</small></div><div class="bx mem">mem-botd<br><small>мережа app</small></div><div class="bx db">db<br><small>PostgreSQL 19 + PostGIS</small></div></div>
+  <div class="vols"><span>том db_data</span><span>том files</span><span>том mem_profile ⚠</span></div></div>
+</div><div class="col"><div class="tech"><div class="th">⚙ Для адміністратора</div><ul><li>COMPOSE_PROFILES=mem — запускає вузол; MEM_BOTD_TOKEN_FILE — токен вузла (лише на сервері).</li><li>MEM_HUB, MEM_NAME — хаб і назва сервісу, яку бачать люди.</li><li>Пакет збирає й підписує mem/pack.sh; ключ розробника — зберігати офлайн, кожне оновлення — лише з ним і з вищою версією.</li><li>Резервні копії: база (pg_dump), файли, профіль вузла (mem_profile.tgz).</li></ul></div><div class="tech"><div class="th">⚙ Що в пакеті</div><ul><li>ui.rfwtxt — екран (перемикається за data.screen; слова — з data.t)</li><li>&lt;дія&gt;.schema.json — дані кожної дії; state.schema.json — форма відповіді</li><li>VERSION — підвищувати для кожного виданого пакета</li></ul></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">21</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mem">Щодня</div><h1>Поради для щоденної роботи</h1></header><div class="body"><div class="faqs"><div class="faq"><h4>«Запити в дорозі · доставлено, чекаємо на відповідь»</h4><p>Запит уже в дорозі; відповідь прийде, щойно сервер її надішле. Нічого повторювати не треба — дубль не запишеться.</p></div><div class="faq"><h4>«Остання відповідь прийшла через Хаб · P2»</h4><p>Видно, яким шляхом прийшла відповідь: поруч, Wi-Fi, хаб чи кур’єр.</p></div><div class="faq"><h4>Немає зв’язку</h4><p>Працюйте далі: запити чекають у черзі й підуть, щойно з’явиться будь-який шлях.</p></div><div class="faq"><h4>Файл .memext не відкривається (Android 7)</h4><p>У виборі файлів утримуйте файл, потім «Відкрити» — або відкрийте його з менеджера файлів.</p></div><div class="faq"><h4>Код SSCC</h4><p>Це палета чи відправлення, а не товар: відскануйте код на упаковці.</p></div><div class="faq"><h4>Загубили телефон</h4><p>Мої налаштування → Месенджер MEM → відв’язати; або повідомте адміністратора.</p></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">22</span></footer></section><section class="slide "><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><header><div class="chip mms">Підсумок</div><h1>Увесь цикл на одному слайді</h1></header><div class="body"><div class="two"><div class="cycle"><div class="ring"></div><div class="cn" style="left:410px;top:140px"><b>1</b>Сервер</div><div class="cn" style="left:573px;top:193px"><b>2</b>MEM</div><div class="cn" style="left:674px;top:332px"><b>3</b>Пакет</div><div class="cn" style="left:674px;top:504px"><b>4</b>Прив’язка</div><div class="cn" style="left:573px;top:643px"><b>5</b>Машина</div><div class="cn" style="left:410px;top:696px"><b>6</b>Скан</div><div class="cn" style="left:247px;top:643px"><b>7</b>Запис</div><div class="cn" style="left:146px;top:504px"><b>8</b>Поповнення</div><div class="cn" style="left:146px;top:332px"><b>9</b>Погодження</div><div class="cn" style="left:247px;top:193px"><b>10</b>Контроль</div><div class="center"><span class="t-mms">MediMilStock</span><span class="t-mem">MEM</span><span class="t-app">міні-застосунок</span></div></div><div class="col"><div class="card mms"><div class="ic">①</div><h3>Один раз</h3><p>Етапи 1–4: сервер, MEM, пакет, прив’язка — і телефон готовий.</p></div><div class="card mem"><div class="ic">↻</div><h3>Щодня</h3><p>Етапи 5–9: машина, скан, запис, поповнення, погодження — кілька дотиків.</p></div><div class="card app"><div class="ic">◉</div><h3>Завжди видно</h3><p>Етап 10: усе одразу у вебі — від автопарку до журналу.</p></div></div></div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">23</span></footer></section><section class="slide title"><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div><div class="body"><div class="title-wrap end">
+  <div class="big"><span class="t-mms">MediMilStock</span><span class="plus">+</span><span class="t-mem">MEM</span><span class="plus">+</span><span class="t-app">міні-застосунок</span></div>
+  <p class="lead">Склад знає, що в машині. Машина знає, що їй потрібно. Зв’язок знаходить дорогу сам.</p>
+  <div class="pills"><span class="pill mms">Етапи 1–4: один раз</span><span class="pill mem">Етапи 5–9: щодня</span><span class="pill app">Етап 10: завжди видно</span></div>
+</div></div><footer><span class="brand"><b>MediMilStock</b> · MEM · міні-застосунок</span><span class="pg">24</span></footer></section></body></html>
